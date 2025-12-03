@@ -1,0 +1,20 @@
+###
+@msg = Hello wo1rld
+POST http://localhost:8080/sign
+Content-Type: application/json
+
+{
+  "msg": "{{msg}}"
+}
+> {%
+    client.global.set("signature", response.body.signature);
+%}
+
+###
+POST http://localhost:8080/verify
+Content-Type: application/json
+
+{
+  "msg": "{{msg}}",
+  "signature": "{{signature}}"
+}
