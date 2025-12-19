@@ -78,12 +78,12 @@ public abstract class BaseHttpHandler implements HttpHandler {
                     handlePost(exchange);
                     break;
                 default:
-                    sendMethodNotAllowed(exchange, "method_not_allowed");
+                    sendMethodNotAllowed(exchange, ErrorCodes.METHOD_NOT_ALLOWED);
                     break;
             }
         } catch (IllegalArgumentException e) {
             sendBadRequest(exchange, e.getMessage());
-            log.log(Level.INFO, "Bad request: " + e.getMessage());
+            log.log(Level.INFO, "Bad request: %s".formatted(e.getMessage()));
         } catch (Exception e) {
             sendResponse(exchange, StatusCode.INTERNAL_SERVER_ERROR, "internal");
             log.log(Level.SEVERE, "Internal error handling request", e);

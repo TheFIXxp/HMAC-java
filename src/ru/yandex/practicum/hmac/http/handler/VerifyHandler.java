@@ -27,8 +27,8 @@ public class VerifyHandler extends BaseHttpHandler {
     public void handlePost(HttpExchange exchange) throws IOException {
         VerifyRequest request = getBody(exchange, VerifyRequest.class);
 
-        String msg = request.msg();
-        String signature = request.signature();
+        String msg = request.getMsg();
+        String signature = request.getSignature();
 
         if (msg == null || msg.isBlank()) {
             throw new IllegalArgumentException(ErrorCodes.INVALID_MSG);
@@ -37,7 +37,7 @@ public class VerifyHandler extends BaseHttpHandler {
         byte[] data = msg.getBytes(StandardCharsets.UTF_8);
         if (data.length > maxMsgSizeBytes) {
             sendPayloadTooLarge(exchange, ErrorCodes.MSG_TOO_LONG);
-            logger.info("Verify rejected: msgLen=" + data.length + ", limit=" + maxMsgSizeBytes);
+            logger.info("Verify rejected: msgLen=%s, limit=%s)".formatted(data.length, maxMsgSizeBytes));
             return;
         }
 
@@ -54,6 +54,6 @@ public class VerifyHandler extends BaseHttpHandler {
         boolean isVerified = hmacService.verify(data, sig);
 
         sendResponse(exchange, new VerifyResponse(isVerified));
-        logger.info("Verify ok: msgLen=" + data.length + ", sigLen=" + sig.length + ", verified=" + isVerified);
+        logger.info("Verify ok: msgLen=%s, sigLen=%s, verified=%s".formatted(data.length, sig.length,isVerified));
     }
 }

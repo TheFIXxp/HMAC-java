@@ -27,7 +27,7 @@ public class SignHandler extends BaseHttpHandler {
     public void handlePost(HttpExchange exchange) throws IOException {
         SignRequest request = getBody(exchange, SignRequest.class);
 
-        String msg = request.msg();
+        String msg = request.getMsg();
 
         if (msg == null || msg.isBlank()) {
             throw new IllegalArgumentException(ErrorCodes.INVALID_MSG);
@@ -36,7 +36,7 @@ public class SignHandler extends BaseHttpHandler {
         byte[] msgBytes = msg.getBytes(StandardCharsets.UTF_8);
         if (msgBytes.length > maxMsgSizeBytes) {
             sendPayloadTooLarge(exchange, ErrorCodes.MSG_TOO_LONG);
-            logger.info("Sign rejected: msgLen=" + msgBytes.length + ", limit=" + maxMsgSizeBytes);
+            logger.info("Sign rejected: msgLen=%s, limit=%s".formatted(msgBytes.length, maxMsgSizeBytes));
             return;
         }
 
@@ -45,6 +45,6 @@ public class SignHandler extends BaseHttpHandler {
         String signatureB64Url = Codec.encode(signature);
 
         sendResponse(exchange, new SignResponse(signatureB64Url));
-        logger.info("Sign ok: msgLen=" + msgBytes.length + ", sigLen=" + signature.length);
+        logger.info("Sign ok: msgLen=%s, sigLen=%s".formatted(msgBytes.length, signature.length) );
     }
 }
