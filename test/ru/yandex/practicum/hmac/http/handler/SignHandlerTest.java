@@ -28,7 +28,7 @@ public class SignHandlerTest extends HanderTest {
         assertEquals(StatusCode.OK.getCode(), response.statusCode());
 
         SignResponse body = getBody(response.body(), SignResponse.class);
-        String signatureB64 = body.signature();
+        String signatureB64 = body.getSignature();
 
         assertNotNull(signatureB64);
         assertFalse(signatureB64.isBlank());

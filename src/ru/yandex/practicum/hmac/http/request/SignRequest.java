@@ -1,7 +1,5 @@
 package ru.yandex.practicum.hmac.http.request;
 
-import java.util.Objects;
-
 public class SignRequest {
 
     private final String msg;

@@ -35,7 +35,7 @@ public class VerifyHandlerTest extends HanderTest {
 
         assertEquals(200, response.statusCode());
         VerifyResponse responseBody = getBody(response.body(), VerifyResponse.class);
-        assertTrue(responseBody.ok());
+        assertTrue(responseBody.isOk());
     }
 
     @Test
@@ -48,7 +48,7 @@ public class VerifyHandlerTest extends HanderTest {
 
         assertEquals(200, response.statusCode());
         VerifyResponse responseBody = getBody(response.body(), VerifyResponse.class);
-        assertFalse(responseBody.ok());
+        assertFalse(responseBody.isOk());
     }
 
     @Test

@@ -1,4 +1,13 @@
 package ru.yandex.practicum.hmac.http.response;
 
-public record ErrorResponse(String error) {
+public class ErrorResponse {
+    private final String error;
+
+    public String getError() {
+        return error;
+    }
+
+    public ErrorResponse(String error) {
+        this.error = error;
+    }
 }

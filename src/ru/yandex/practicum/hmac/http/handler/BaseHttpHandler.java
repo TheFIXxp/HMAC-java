@@ -54,8 +54,8 @@ public abstract class BaseHttpHandler implements HttpHandler {
         sendErrorResponse(exchange, StatusCode.PAYLOAD_TOO_LARGE, message);
     }
 
-    protected void sendMethodNotAllowed(HttpExchange exchange, String message) throws IOException {
-        sendErrorResponse(exchange, StatusCode.METHOD_NOT_ALLOWED, message);
+    protected void sendMethodNotAllowed(HttpExchange exchange) throws IOException {
+        sendErrorResponse(exchange, StatusCode.METHOD_NOT_ALLOWED, ErrorCodes.METHOD_NOT_ALLOWED);
     }
 
     protected <T> T getBody(HttpExchange exchange, Class<T> clazz) throws IOException {
@@ -78,7 +78,7 @@ public abstract class BaseHttpHandler implements HttpHandler {
                     handlePost(exchange);
                     break;
                 default:
-                    sendMethodNotAllowed(exchange, ErrorCodes.METHOD_NOT_ALLOWED);
+                    sendMethodNotAllowed(exchange);
                     break;
             }
         } catch (IllegalArgumentException e) {
